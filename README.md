@@ -6,7 +6,7 @@ A tool for understanding and exploring the RAG pipeline.
 
 ![RAG Pipeline](screenshot.png)
 
-## Run
+## Run locally
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
