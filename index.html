@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261206e">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1>RAG Pipeline</h1>
+    </header>
+
+    <main class="canvas" id="canvas" aria-label="RAG pipeline diagram">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <!-- the two phases start their own lanes: hover to see the flow, click to run it -->
+      <div class="phase-cell index">
+        <div class="stage"><div class="phase-wrap">
+          <button type="button" class="phase" id="build"><span class="num">1</span><span class="nm">Indexing</span><span class="when"></span></button>
+          <button type="button" class="restart" id="restart" hidden>↺ Reset</button>
+        </div></div>
+        <span class="name" aria-hidden="true">&nbsp;</span>
+      </div>
+      <div class="phase-cell query">
+        <div class="stage"><div class="phase-wrap">
+          <button type="button" class="phase" id="infer"><span class="num">2</span><span class="nm">Inference</span><span class="when"></span></button>
+        </div></div>
+        <span class="name" aria-hidden="true">&nbsp;</span>
+      </div>
+
+      <!-- try it: question and answer side by side, under a divider -->
+      <section class="band" aria-label="Ask and read the answer">
+        <div class="io io-q">
+          <p class="io-label"><label for="q">Question</label><span>Enter or Inference to run</span></p>
+          <div class="box q">
+            <textarea id="q" spellcheck="false"></textarea>
+          </div>
+          <div class="try" id="try"></div>
+        </div>
+        <div class="io io-a">
+          <p class="io-label">Answer <span id="answer-by"></span></p>
+          <div class="box a empty" id="answer-box" aria-live="polite"></div>
+          <p class="sources" id="sources"></p>
+        </div>
+        <div class="inspect" id="inspect" hidden>
+          <!-- while a step is open, the question and answer shrink to one line (click it to go back) -->
+          <p class="recap" title="Back to the question and answer"><span class="k">Q</span><span class="rq"></span><span class="k">A</span><span class="ra"></span></p>
+          <p class="io-label"></p>
+          <button type="button" class="close" aria-label="Close">×</button>
+          <div class="inspect-body"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js?v=20261206e"></script>
+  <script src="app.js?v=20261206e"></script>
+</body>
+</html>
