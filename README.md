@@ -1,6 +1,8 @@
 # RAG Pipeline
 
-An interactive, one-screen picture of Retrieval-Augmented Generation. Real embeddings and an optional real LLM run in your browser.
+A tool for understanding and exploring the RAG pipeline.
+
+[[App]](https://prinwinter.github.io/rag-pipeline/)
 
 ![RAG Pipeline](screenshot.png)
 
