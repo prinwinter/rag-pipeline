@@ -96,9 +96,15 @@ body {
   white-space: nowrap;
   font-size: 0.72rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted);
 }
-.phase:hover { background: var(--tint); }
+.phase:hover:not(:disabled) { background: var(--tint); }
 .phase.busy .nm::after { content: "…"; }
 .phase:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Disabled phase button */
+.phase:disabled {
+  opacity: 0.1;
+  cursor: not-allowed;
+}
 /* reset: next to Indexing, once there is an index to throw away */
 .restart {
   font: inherit; font-size: 0.72rem; color: var(--muted); background: none; cursor: pointer;
