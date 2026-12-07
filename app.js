@@ -337,6 +337,8 @@
     buildBtn.classList.toggle('busy', !!building);
     inferBtn.classList.toggle('busy', inferring);
     restartBtn.hidden = S.stage < 3 || !!building;
+  
+    showPhase(S.stage < 3 ? 'index' : 'query');
   }
 
   // ① offline, once: split → embed → store. Resolves true once the index exists.
@@ -416,9 +418,12 @@
   });
   [[buildBtn, 'index'], [inferBtn, 'query']].forEach(([b, p]) => {
     const on = () => showPhase(p);
-    b.addEventListener('mouseenter', on); b.addEventListener('focus', on);
-    b.addEventListener('mouseleave', () => showPhase(null));
-    b.addEventListener('blur', () => { if (!b.matches(':hover')) showPhase(null); });
+    b.addEventListener('mouseenter', on);
+    b.addEventListener('focus', on);
+    b.addEventListener('mouseleave', updatePhase);
+    b.addEventListener('blur', () => {
+      if (!b.matches(':hover')) updatePhase();
+    });
   });
 
   /* =========================================================
