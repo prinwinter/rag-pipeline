@@ -338,6 +338,8 @@
     inferBtn.classList.toggle('busy', inferring);
     restartBtn.hidden = S.stage < 3 || !!building;
   
+    inferBtn.disabled = S.stage < 3 || !!building;
+  
     showPhase(S.stage < 3 ? 'index' : 'query');
   }
 
@@ -417,7 +419,9 @@
     run(input.value);
   });
   [[buildBtn, 'index'], [inferBtn, 'query']].forEach(([b, p]) => {
-    const on = () => showPhase(p);
+  const on = () => {
+    if (!b.disabled) showPhase(p);
+  };
     b.addEventListener('mouseenter', on);
     b.addEventListener('focus', on);
     b.addEventListener('mouseleave', updatePhase);
